@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英語能力分級測驗 | English Placement Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --kids-primary: #FF6B6B;
+    --kids-secondary: #FFE66D;
+    --kids-accent: #4ECDC4;
+    --kids-bg: #FFF9F0;
+    --adult-primary: #1A1A2E;
+    --adult-secondary: #16213E;
+    --adult-accent: #E94560;
+    --adult-gold: #C9A84C;
+    --adult-bg: #0F0F1A;
+    --white: #FFFFFF;
+    --shadow-soft: 0 8px 32px rgba(0,0,0,0.12);
+    --shadow-hard: 0 4px 0px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #F4F1EC;
+    min-height: 100vh;
+    transition: background 0.5s;
+  }
+
+  /* ===== LANDING PAGE ===== */
+  #landing {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #landing::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .landing-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 700px;
+  }
+
+  .landing-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fadeDown 0.6s ease;
+  }
+
+  .landing-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    color: white;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    animation: fadeDown 0.7s ease;
+  }
+
+  .landing-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 48px;
+    font-weight: 600;
+    animation: fadeDown 0.8s ease;
+  }
+
+  .choose-cards {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.9s ease;
+  }
+
+  .choose-card {
+    background: white;
+    border-radius: 28px;
+    padding: 36px 32px;
+    width: 260px;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .choose-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+  }
+
+  .choose-card.kids {
+    border-top: 6px solid var(--kids-primary);
+  }
+  .choose-card.adult {
+    border-top: 6px solid var(--adult-accent);
+  }
+
+  .card-emoji {
+    font-size: 3.5rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .card-title {
+    font-size: 1.4rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  .choose-card.kids .card-title { color: var(--kids-primary); }
+  .choose-card.adult .card-title { color: var(--adult-secondary); }
+
+  .card-desc {
+    font-size: 0.9rem;
+    color: #888;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .card-btn {
+    margin-top: 20px;
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: white;
+    transition: transform 0.2s;
+  }
+  .choose-card.kids .card-btn { background: var(--kids-primary); }
+  .choose-card.adult .card-btn { background: var(--adult-accent); }
+  .card-btn:hover { transform: scale(1.05); }
+
+  /* ===== MAIN TEST CONTAINER ===== */
+  #test-container {
+    display: none;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  /* ===== KIDS THEME ===== */
+  body.kids-mode {
+    background: var(--kids-bg);
+  }
+
+  body.kids-mode #test-container {
+    background: var(--kids-bg);
+  }
+
+  .kids-header {
+    background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+    border-radius: 24px;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    color: white;
+    box-shadow: 0 6px 0 #E55A5A;
+  }
+
+  .kids-header h1 {
+    font-size: 1.6rem;
+    font-weight: 900;
+  }
+
+  .kids-header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    font-weight: 600;
+  }
+
+  /* ===== ADULT THEME ===== */
+  body.adult-mode {
+    background: var(--adult-bg);
+  }
+
+  body.adult-mode #test-container {
+    background: var(--adult-bg);
+  }
+
+  .adult-header {
+    background: linear-gradient(135deg, var(--adult-primary), var(--adult-secondary));
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 16px;
+    padding: 28px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    color: white;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .adult-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--adult-gold);
+  }
+
+  .adult-header .subtitle {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-wrap {
+    margin-bottom: 24px;
+  }
+
+  .progress-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .progress-label {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  body.kids-mode .progress-label { color: var(--kids-primary); }
+  body.adult-mode .progress-label { color: var(--adult-gold); }
+
+  .progress-bar-bg {
+    height: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  body.kids-mode .progress-bar-bg { background: #FFE0E0; }
+  body.adult-mode .progress-bar-bg { background: rgba(255,255,255,0.1); }
+
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  body.kids-mode .progress-bar-fill {
+    background: linear-gradient(90deg, #FF6B6B, #FFE66D);
+  }
+
+  body.adult-mode .progress-bar-fill {
+    background: linear-gradient(90deg, var(--adult-accent), var(--adult-gold));
+  }
+
+  /* ===== SECTION TABS ===== */
+  .section-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .section-tab {
+    flex: 1;
+    min-width: 80px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: default;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+  }
+
+  body.kids-mode .section-tab {
+    background: rgba(255,107,107,0.1);
+    color: #ccc;
+    border-color: transparent;
+  }
+
+  body.kids-mode .section-tab.active {
+    background: var(--kids-primary);
+    color: white;
+    border-color: var(--kids-primary);
+    box-shadow: 0 4px 0 #E55A5A;
+  }
+
+  body.kids-mode .section-tab.done {
+    background: var(--kids-accent);
+    color: white;
+    border-color: var(--kids-accent);
+  }
+
+  body.adult-mode .section-tab {
+    background: rgba(255,255,255,0.05);
+    color: rgba(255,255,255,0.3);
+    border-color: rgba(255,255,255,0.05);
+  }
+
+  body.adult-mode .section-tab.active {
+    background: var(--adult-accent);
+    color: white;
+    border-color: var(--adult-accent);
+  }
+
+  body.adult-mode .section-tab.done {
+    background: rgba(201,168,76,0.2);
+    color: var(--adult-gold);
+    border-color: var(--adult-gold);
+  }
+
+  /* ===== QUESTION CARD ===== */
+  .question-card {
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 20px;
+    transition: opacity 0.3s;
+  }
+
+  body.kids-mode .question-card {
+    background: white;
+    box-shadow: 0 6px 0 #E8E0D8;
+    border: 2px solid #FFE8E8;
+  }
+
+  body.adult-mode .question-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .q-section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .badge-listen { background: #E8F4FD; color: #2196F3; }
+  .badge-speak  { background: #FFF3E0; color: #FF9800; }
+  .badge-read   { background: #E8F5E9; color: #4CAF50; }
+  .badge-write  { background: #F3E5F5; color: #9C27B0; }
+
+  body.adult-mode .badge-listen { background: rgba(33,150,243,0.15); color: #64B5F6; }
+  body.adult-mode .badge-speak  { background: rgba(255,152,0,0.15); color: #FFB74D; }
+  body.adult-mode .badge-read   { background: rgba(76,175,80,0.15); color: #81C784; }
+  body.adult-mode .badge-write  { background: rgba(156,39,176,0.15); color: #CE93D8; }
+
+  .q-number {
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    opacity: 0.5;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  body.kids-mode .q-number { color: var(--kids-primary); }
+  body.adult-mode .q-number { color: var(--adult-gold); }
+
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  body.kids-mode .q-text { color: #333; }
+  body.adult-mode .q-text { color: rgba(255,255,255,0.9); }
+
+  .q-hint {
+    font-size: 0.82rem;
+    padding: 8px 14px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  body.kids-mode .q-hint { background: #FFF9E0; color: #B7860B; }
+  body.adult-mode .q-hint { background: rgba(201,168,76,0.08); color: rgba(201,168,76,0.8); }
+
+  /* ===== ANSWER INPUTS ===== */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .option-btn {
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 2px solid;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+  }
+
+  body.kids-mode .option-btn {
+    background: #FFF5F5;
+    border-color: #FFD0D0;
+    color: #444;
+  }
+
+  body.kids-mode .option-btn:hover,
+  body.kids-mode .option-btn.selected {
+    background: var(--kids-primary);
+    border-color: var(--kids-primary);
+    color: white;
+    transform: scale(1.02);
+    box-shadow: 0 4px 0 #E55A5A;
+  }
+
+  body.adult-mode .option-btn {
+    background: rgba(255,255,255,0.04);
+    border-color: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.8);
+  }
+
+  body.adult-mode .option-btn:hover,
+  body.adult-mode .option-btn.selected {
+    background: rgba(233,69,96,0.2);
+    border-color: var(--adult-accent);
+    color: white;
+  }
+
+  .answer-textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 2px solid;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    resize: vertical;
+    min-height: 90px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  body.kids-mode .answer-textarea {
+    background: #FFF5F5;
+    border-color: #FFD0D0;
+    color: #333;
+  }
+
+  body.kids-mode .answer-textarea:focus {
+    border-color: var(--kids-primary);
+    box-shadow: 0 0 0 3px rgba(255,107,107,0.2);
+  }
+
+  body.adult-mode .answer-textarea {
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.1);
+    color: white;
+  }
+
+  body.adult-mode .answer-textarea:focus {
+    border-color: var(--adult-accent);
+    box-shadow: 0 0 0 3px rgba(233,69,96,0.2);
+  }
+
+  .answer-textarea::placeholder { opacity: 0.5; }
+
+  /* Speaking record button */
+  .record-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  body.kids-mode .record-area { background: #FFF5F5; }
+  body.adult-mode .record-area { background: rgba(255,255,255,0.04); }
+
+  .record-btn {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 1.6rem;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  body.kids-mode .record-btn { background: var(--kids-primary); box-shadow: 0 4px 0 #E55A5A; }
+  body.adult-mode .record-btn { background: var(--adult-accent); box-shadow: 0 4px 0 #C03050; }
+
+  .record-btn:hover { transform: scale(1.1); }
+  .record-btn.recording { animation: pulse 1s infinite; }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .record-status {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  body.kids-mode .record-status { color: var(--kids-primary); }
+  body.adult-mode .record-status { color: var(--adult-gold); }
+
+  .record-note {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-align: center;
+    opacity: 0.6;
+  }
+
+  body.kids-mode .record-note { color: #666; }
+  body.adult-mode .record-note { color: rgba(255,255,255,0.5); }
+
+  /* ===== NAME/INFO FORM ===== */
+  .info-section {
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+
+  body.kids-mode .info-section {
+    background: white;
+    box-shadow: 0 6px 0 #E8E0D8;
+    border: 2px solid #FFE8E8;
+  }
+
+  body.adult-mode .info-section {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .info-title {
+    font-size: 1.1rem;
+    font-weight: 900;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  body.kids-mode .info-title { color: var(--kids-primary); }
+  body.adult-mode .info-title { color: var(--adult-gold); }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media(max-width: 500px) {
+    .info-grid { grid-template-columns: 1fr; }
+    .options-grid { grid-template-columns: 1fr; }
+  }
+
+  .info-field label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  body.kids-mode .info-field label { color: #999; }
+  body.adult-mode .info-field label { color: rgba(255,255,255,0.4); }
+
+  .info-input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  body.kids-mode .info-input {
+    background: #FFF5F5;
+    border-color: #FFD0D0;
+    color: #333;
+  }
+
+  body.kids-mode .info-input:focus {
+    border-color: var(--kids-primary);
+  }
+
+  body.adult-mode .info-input {
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.1);
+    color: white;
+  }
+
+  body.adult-mode .info-input:focus {
+    border-color: var(--adult-accent);
+  }
+
+  /* ===== SUBMIT BUTTON ===== */
+  .submit-btn {
+    width: 100%;
+    padding: 18px;
+    border-radius: 18px;
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+    margin-top: 8px;
+  }
+
+  body.kids-mode .submit-btn {
+    background: var(--kids-primary);
+    color: white;
+    box-shadow: 0 6px 0 #E55A5A;
+  }
+
+  body.kids-mode .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0 #E55A5A;
+  }
+
+  body.adult-mode .submit-btn {
+    background: linear-gradient(135deg, var(--adult-accent), #C03050);
+    color: white;
+    box-shadow: 0 6px 20px rgba(233,69,96,0.4);
+  }
+
+  body.adult-mode .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(233,69,96,0.5);
+  }
+
+  /* ===== RESULT PAGE ===== */
+  #result-page {
+    display: none;
+    min-height: 100vh;
+    padding: 40px 20px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .result-card {
+    max-width: 600px;
+    width: 100%;
+    border-radius: 28px;
+    padding: 48px 40px;
+    text-align: center;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.3);
+  }
+
+  body.kids-mode .result-card {
+    background: white;
+    border: 3px solid var(--kids-primary);
+  }
+
+  body.adult-mode .result-card {
+    background: var(--adult-secondary);
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .result-emoji { font-size: 5rem; margin-bottom: 16px; }
+
+  .result-title {
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+
+  body.kids-mode .result-title { color: var(--kids-primary); }
+  body.adult-mode .result-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--adult-gold);
+  }
+
+  .result-desc {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 32px;
+    font-weight: 600;
+  }
+
+  body.kids-mode .result-desc { color: #666; }
+  body.adult-mode .result-desc { color: rgba(255,255,255,0.7); }
+
+  .line-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 36px;
+    border-radius: 18px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    text-decoration: none;
+    color: white;
+    background: #06C755;
+    transition: all 0.2s;
+    box-shadow: 0 6px 0 #04A044;
+  }
+
+  .line-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 0 #04A044;
+  }
+
+  .line-icon {
+    font-size: 1.4rem;
+  }
+
+  .result-note {
+    margin-top: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    opacity: 0.5;
+  }
+
+  body.kids-mode .result-note { color: #333; }
+  body.adult-mode .result-note { color: white; }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+
+  /* ===== KIDS DECORATIONS ===== */
+  .star-dec {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.15;
+    animation: spin 10s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ===== NAVIGATION ===== */
+  .nav-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .nav-btn {
+    flex: 1;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .nav-btn.prev {
+    border: 2px solid;
+    background: transparent;
+  }
+
+  body.kids-mode .nav-btn.prev { border-color: #FFD0D0; color: var(--kids-primary); }
+  body.adult-mode .nav-btn.prev { border-color: rgba(255,255,255,0.15); color: rgba(255,255,255,0.7); }
+
+  .nav-btn.next {
+    color: white;
+  }
+
+  body.kids-mode .nav-btn.next { background: var(--kids-primary); box-shadow: 0 4px 0 #E55A5A; }
+  body.adult-mode .nav-btn.next { background: var(--adult-accent); box-shadow: 0 4px 0 #C03050; }
+
+  .section-header {
+    padding: 16px 0 8px;
+    margin-bottom: 6px;
+  }
+
+  .section-header h2 {
+    font-size: 1.3rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  body.kids-mode .section-header h2 { color: #333; }
+  body.adult-mode .section-header h2 { color: white; }
+
+  .section-header p {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 4px;
+    opacity: 0.6;
+  }
+
+  body.kids-mode .section-header p { color: #666; }
+  body.adult-mode .section-header p { color: rgba(255,255,255,0.5); }
+
+  .max-w {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<div id="landing">
+  <div class="landing-content">
+    <div class="landing-badge">🎓 線上英語諮詢測驗</div>
+    <h1 class="landing-title">找到你的<br>英語起點</h1>
+    <p class="landing-sub">完成聽、說、讀、寫四項測驗，我們為你量身打造學習計劃</p>
+    <div class="choose-cards">
+      <div class="choose-card kids" onclick="startTest('kids')">
+        <span class="card-emoji">🌈</span>
+        <div class="card-title">兒童美語</div>
+        <div class="card-desc">適合 6–12 歲<br>活潑有趣的測驗題目</div>
+        <span class="card-btn">開始測驗 →</span>
+      </div>
+      <div class="choose-card adult" onclick="startTest('adult')">
+        <span class="card-emoji">📚</span>
+        <div class="card-title">成人英語</div>
+        <div class="card-desc">適合 13 歲以上<br>全面評估英語能力</div>
+        <span class="card-btn">開始測驗 →</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TEST CONTAINER -->
+<div id="test-container">
+  <div class="max-w">
+    <div id="header-area"></div>
+    <div class="progress-wrap">
+      <div class="progress-labels">
+        <span class="progress-label" id="progress-section">聽力測驗</span>
+        <span class="progress-label" id="progress-count">0 / 0</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="section-tabs" id="section-tabs"></div>
+    <div id="questions-area"></div>
+  </div>
+</div>
+
+<!-- RESULT PAGE -->
+<div id="result-page">
+  <div class="result-card">
+    <div class="result-emoji">🎉</div>
+    <div class="result-title">測驗完成！</div>
+    <div class="result-desc">
+      感謝你完成英語能力測驗！<br>
+      請點擊下方按鈕，將你的答案傳送給我們的顧問，<br>
+      我們將為你量身規劃<strong>專屬讀書計劃</strong>。
+    </div>
+    <a id="line-link" href="https://lin.ee/Ox1S55k" target="_blank" class="line-btn">
+      <span class="line-icon">💬</span>
+      傳送結果給LINE顧問
+    </a>
+    <div class="result-note">點擊後將開啟 LINE，請將測驗結果訊息傳送給顧問</div>
+  </div>
+</div>
+
+<script>
+const LINE_URL = "https://lin.ee/Ox1S55k";
+
+// =====================
+// QUESTION DATA
+// =====================
+const kidsQuestions = [
+  // LISTENING (5)
+  {section:'listen', type:'mc', q:'🔊 聽老師說，選出正確的答案：\n老師說：「The cat is on the _____.」', hint:'💡 想想貓咪在哪裡！', options:['mat 地墊','dog 狗','fish 魚','bird 鳥']},
+  {section:'listen', type:'mc', q:'🔊 聽對話，選出正確圖片描述：\nMom: "How many apples do you want?"\nTom: "I want three, please."', hint:'💡 仔細算一算！', options:['Tom wants 1 apple','Tom wants 2 apples','Tom wants 3 apples ✓','Tom wants 4 apples']},
+  {section:'listen', type:'mc', q:'🔊 選出你聽到的單字：\n老師說：「b-l-u-e」', hint:'💡 把字母拼起來！', options:['black','blue','bear','boat']},
+  {section:'listen', type:'mc', q:'🔊 聽句子選出正確圖意：\n"The boy is riding a bicycle in the park."', hint:'💡 他在做什麼？', options:['The boy is swimming','The boy is reading','The boy is riding a bicycle ✓','The boy is cooking']},
+  {section:'listen', type:'mc', q:'🔊 聽到哪個顏色？\n老師說：「My favorite color is yellow!」', hint:'💡 最喜歡的顏色是？', options:['Red 紅色','Green 綠色','Blue 藍色','Yellow 黃色']},
+
+  // SPEAKING (3)
+  {section:'speak', type:'record', q:'🎙️ 請大聲跟老師說：\n用英文介紹自己——你的名字、年齡，還有你喜歡什麼！', hint:'💡 例如："Hi! My name is Amy. I am 8 years old. I like drawing!"'},
+  {section:'speak', type:'record', q:'🎙️ 看圖說英文！\n請描述這個場景：一家人在公園野餐，天氣晴朗，小孩在玩球。', hint:'💡 可以說："The family is having a picnic..."'},
+  {section:'speak', type:'record', q:'🎙️ 用英文回答：\n"What do you usually do after school?"', hint:'💡 說說你放學後喜歡做什麼！'},
+
+  // READING (5)
+  {section:'read', type:'mc', q:'📖 閱讀短文並回答：\n"Lucy has a dog named Max. Max is white and black. He loves to run and play fetch. Every morning, Lucy takes Max to the park."\n\nWhat color is Max?', hint:'💡 在短文裡找答案！', options:['Orange and white','White and black ✓','Brown and black','Gray and white']},
+  {section:'read', type:'mc', q:'📖 選出正確的句子：\n哪一個句子是正確的？', hint:'💡 注意文法！', options:['She go to school every day.','She goes to school every day. ✓','She gos to school every day.','She going to school every day.']},
+  {section:'read', type:'mc', q:'📖 閱讀並選答：\n"Today is Monday. Tim wakes up at 7 o\'clock. He eats breakfast and drinks milk. Then he goes to school by bus."\n\nHow does Tim go to school?', hint:'💡 用什麼交通工具？', options:['By car','By bike','By bus ✓','By train']},
+  {section:'read', type:'mc', q:'📖 找出相同意思的詞：\n"Big" 和哪個詞意思最接近？', hint:'💡 想想同義詞！', options:['Small 小的','Large 大的 ✓','Fast 快的','Tall 高的']},
+  {section:'read', type:'mc', q:'📖 完成句子：\nMy mom _____ cooking dinner in the kitchen.', hint:'💡 選出正確的動詞型態！', options:['is ✓','are','am','be']},
+
+  // WRITING (4)
+  {section:'write', type:'text', q:'✏️ 看圖寫句子：\n請用英文寫一個句子描述：「一隻狗在跑步」', hint:'💡 試試看：A dog is _____.'},
+  {section:'write', type:'text', q:'✏️ 造句：\n用 "because" 完成句子：\n"I like weekends _____"', hint:'💡 說說你喜歡週末的原因！'},
+  {section:'write', type:'text', q:'✏️ 短文寫作：\n請用 3-4 個英文句子介紹你最喜歡的動物！\n（牠長什麼樣子？住在哪裡？你為什麼喜歡牠？）', hint:'💡 盡力寫，不用完美！'},
+  {section:'write', type:'text', q:'✏️ 改錯：\n請找出並改正錯誤：\n"Yesterday I goed to the park and buyed ice cream."', hint:'💡 這裡有 2 個動詞用錯了！'},
+];
+
+const adultQuestions = [
+  // LISTENING (5)
+  {section:'listen', type:'mc', q:'🎧 Listen to the dialogue and choose the best answer:\n"A: Have you finished the quarterly report yet?\nB: I\'ve been working on it, but I still need to finalize the data visualization section."\n\nWhat is B currently doing?', hint:'Focus on the present perfect continuous tense.', options:['B has completed the report','B is working on the report but hasn\'t finished ✓','B hasn\'t started the report','B delegated the report to someone else']},
+  {section:'listen', type:'mc', q:'🎧 Choose the word you hear:\nA formal business presentation begins with:\n"Ladies and gentlemen, I\'d like to begin by __________ the key challenges we faced last quarter."', hint:'Context clues matter here.', options:['outlining ✓','outplaying','outing','outstanding']},
+  {section:'listen', type:'mc', q:'🎧 Identify the speaker\'s tone:\n"Well, I suppose the project could have gone better, but given the circumstances, I think the team did what they could."\n\nWhich best describes the speaker\'s attitude?', hint:'Listen for hedging language and qualifications.', options:['Highly enthusiastic','Cautiously accepting ✓','Strongly critical','Completely indifferent']},
+  {section:'listen', type:'mc', q:'🎧 Listen and choose the main idea:\n"Climate scientists warn that without significant policy changes within the next decade, rising sea levels could displace millions of coastal residents globally."\n\nWhat is the primary concern?', hint:'Identify the key subject and consequence.', options:['Policy changes are already sufficient','Sea levels are rising and pose a displacement threat ✓','Millions of people enjoy coastal living','Scientists disagree about climate data']},
+  {section:'listen', type:'mc', q:'🎧 Choose the correct interpretation:\n"I wouldn\'t exactly call that presentation a roaring success."\n\nWhat does the speaker imply?', hint:'This is an understatement — what does it really mean?', options:['The presentation was very loud','The presentation was quite poor ✓','The presentation received a standing ovation','The presentation covered many topics']},
+
+  // SPEAKING (3)
+  {section:'speak', type:'record', q:'🎙️ Speaking Task — Personal Introduction:\nPlease speak for 60 seconds introducing yourself professionally. Include: your background, current situation, English learning goals, and what you hope to achieve through this course.', hint:'Aim for natural fluency. Pronunciation, grammar, and coherence will be noted.'},
+  {section:'speak', type:'record', q:'🎙️ Speaking Task — Opinion Expression:\n"Remote work has permanently changed the modern workplace. Do you agree or disagree?"\n\nGive your opinion with at least two supporting reasons. Speak for 60–90 seconds.', hint:'Structure your answer: State opinion → Reason 1 → Reason 2 → Conclusion.'},
+  {section:'speak', type:'record', q:'🎙️ Speaking Task — Situational Response:\nYou are in a business meeting and your colleague presents an idea you believe has a significant flaw. How would you address this diplomatically?\n\nDemonstrate professional disagreement in English.', hint:'Use softening language: "I see where you\'re coming from, however..."'},
+
+  // READING (5)
+  {section:'read', type:'mc', q:'📄 Read the passage and answer:\n"The concept of \'quiet quitting\' — doing only the minimum required at work — has sparked debate. Proponents argue it represents healthy boundary-setting, while critics contend it signals disengagement and harms organizational productivity."\n\nWhat is the passage primarily discussing?', hint:'Identify the central debate being presented.', options:['How to quit your job quietly','A workplace trend and its conflicting interpretations ✓','Why productivity is declining globally','The benefits of working less']},
+  {section:'read', type:'mc', q:'📄 Vocabulary in context:\n"The negotiation reached an impasse when neither party was willing to make further concessions."\n\nWhat does "impasse" mean?', hint:'Look at what happens to the negotiation.', options:['A final agreement','A deadlock with no progress ✓','An informal meeting','A legal document']},
+  {section:'read', type:'mc', q:'📄 Inference question:\n"Despite receiving numerous accolades, the author remained remarkably humble, crediting her success entirely to her mentors and readers."\n\nWhat can we infer about the author?', hint:'What does her behavior tell us about her character?', options:['She is arrogant and dismissive','She is modest despite her achievements ✓','She has no confidence in her writing','She dislikes receiving awards']},
+  {section:'read', type:'mc', q:'📄 Grammar & structure:\nChoose the sentence that is grammatically correct and most formal:', hint:'Consider subject-verb agreement and formal register.', options:['Neither the manager nor the employees was informed.','Neither the manager nor the employees were informed. ✓','Neither the manager or the employees was informed.','Neither the manager or employees have been inform.']},
+  {section:'read', type:'mc', q:'📄 Read and summarize:\n"Artificial intelligence is increasingly being integrated into healthcare diagnostics. Machine learning algorithms can analyze medical imaging data with accuracy rates that rival, and in some cases exceed, those of experienced radiologists. However, ethical questions about liability, patient privacy, and algorithmic bias remain unresolved."\n\nWhich title best represents this passage?', hint:'A good title captures both the opportunity AND the concern.', options:['AI Replaces All Doctors','AI in Healthcare: Promise and Unresolved Challenges ✓','Why Radiologists Are Obsolete','Patient Privacy Laws in the Digital Age']},
+
+  // WRITING (4)
+  {section:'write', type:'text', q:'✍️ Writing Task — Email:\nWrite a professional email (80–120 words) to a client explaining that a project deadline has been pushed back by two weeks due to unexpected technical issues. Maintain a polite, apologetic, yet confident tone.', hint:'Include: Subject line, greeting, explanation, solution, and closing.'},
+  {section:'write', type:'text', q:'✍️ Writing Task — Error Correction:\nCorrect all grammar and style errors in the following paragraph:\n"The team have been working hardly on the project since three months. They make significant progresses, however some challenges still remains unsolved. We are confident that by next month, all issue will be resolved and delivery can been made on schedule."', hint:'Check: subject-verb agreement, adverb use, articles, tense, and passive voice.'},
+  {section:'write', type:'text', q:'✍️ Writing Task — Short Essay:\nIn 120–150 words, discuss ONE advantage and ONE disadvantage of using artificial intelligence in education. Support each point with a specific example.', hint:'Structure: Introduction (1-2 sentences) → Advantage + example → Disadvantage + example → Brief conclusion.'},
+  {section:'write', type:'text', q:'✍️ Writing Task — Paraphrase:\nRewrite the following sentence in your own words without changing its meaning:\n"The proliferation of misinformation on digital platforms constitutes a significant threat to democratic discourse and public health."\n\nYour version should be clear, natural, and avoid copying the original phrasing.', hint:'Focus on vocabulary substitution and sentence restructuring.'},
+];
+
+const sections = [
+  {key:'listen', label:'聽力', emoji:'👂'},
+  {key:'speak',  label:'口說', emoji:'🎙️'},
+  {key:'read',   label:'閱讀', emoji:'📖'},
+  {key:'write',  label:'寫作', emoji:'✏️'},
+];
+
+let mode = '';
+let questions = [];
+let answers = {};
+let recording = {};
+let userInfo = {};
+
+function startTest(m) {
+  mode = m;
+  questions = m === 'kids' ? kidsQuestions : adultQuestions;
+  document.body.className = m + '-mode';
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('test-container').style.display = 'block';
+  renderHeader();
+  renderTabs();
+  renderAllQuestions();
+}
+
+function renderHeader() {
+  const el = document.getElementById('header-area');
+  if (mode === 'kids') {
+    el.innerHTML = `<div class="kids-header">
+      <div>
+        <div class="subtitle">兒童美語能力分級測驗</div>
+        <h1>🌟 American English Placement Test</h1>
+      </div>
+      <span style="font-size:2.5rem">📝</span>
+    </div>`;
+  } else {
+    el.innerHTML = `<div class="adult-header">
+      <div>
+        <h1>English Proficiency Assessment</h1>
+        <div class="subtitle">Adult Level · Listening · Speaking · Reading · Writing</div>
+      </div>
+      <span style="font-size:2rem; color: var(--adult-gold)">📋</span>
+    </div>`;
+  }
+}
+
+function renderTabs() {
+  const wrap = document.getElementById('section-tabs');
+  wrap.innerHTML = sections.map(s => `
+    <div class="section-tab" id="tab-${s.key}" data-key="${s.key}">
+      ${s.emoji} ${s.label}
+    </div>
+  `).join('');
+  document.getElementById('tab-listen').classList.add('active');
+}
+
+function updateTabs() {
+  const answered = new Set();
+  questions.forEach((q, i) => {
+    if (answers[i] && answers[i].length > 0) {
+      answered.add(q.section);
+    }
+  });
+  sections.forEach(s => {
+    const tab = document.getElementById('tab-' + s.key);
+    const sqs = questions.filter(q => q.section === s.key);
+    const sAnswered = sqs.filter((q, li) => {
+      const gi = questions.indexOf(q);
+      return answers[gi] && answers[gi].length > 0;
+    });
+    tab.classList.remove('done','active');
+    if (sAnswered.length === sqs.length && sqs.length > 0) tab.classList.add('done');
+    else tab.classList.add('active');
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = questions.length;
+  const done = Object.keys(answers).filter(k => answers[k] && answers[k].length > 0).length;
+  document.getElementById('progress-count').textContent = done + ' / ' + total;
+  document.getElementById('progress-fill').style.width = (done / total * 100) + '%';
+}
+
+function renderAllQuestions() {
+  const area = document.getElementById('questions-area');
+  let html = `<div class="info-section"><div class="info-title">👤 ${mode === 'kids' ? '基本資料' : 'Your Information'}</div><div class="info-grid">`;
+  if (mode === 'kids') {
+    html += `
+      <div class="info-field"><label>小朋友姓名</label><input class="info-input" id="info-name" placeholder="請輸入姓名" type="text"></div>
+      <div class="info-field"><label>年齡</label><input class="info-input" id="info-age" placeholder="例如：9歲" type="text"></div>
+      <div class="info-field"><label>家長姓名</label><input class="info-input" id="info-parent" placeholder="請輸入家長姓名" type="text"></div>
+      <div class="info-field"><label>聯絡電話</label><input class="info-input" id="info-phone" placeholder="請輸入電話" type="tel"></div>
+    `;
+  } else {
+    html += `
+      <div class="info-field"><label>Full Name</label><input class="info-input" id="info-name" placeholder="Enter your name" type="text"></div>
+      <div class="info-field"><label>Age</label><input class="info-input" id="info-age" placeholder="e.g. 28" type="text"></div>
+      <div class="info-field"><label>Phone Number</label><input class="info-input" id="info-phone" placeholder="Enter phone number" type="tel"></div>
+      <div class="info-field"><label>Current Level (Self-assessed)</label><input class="info-input" id="info-level" placeholder="Beginner / Intermediate / Advanced" type="text"></div>
+    `;
+  }
+  html += `</div></div>`;
+
+  sections.forEach(s => {
+    const sqs = questions.filter(q => q.section === s.key);
+    const sectionLabel = {
+      listen: mode === 'kids' ? '👂 聽力測驗 — Listening' : '🎧 Listening Comprehension',
+      speak:  mode === 'kids' ? '🎙️ 口說測驗 — Speaking' : '🎙️ Speaking Tasks',
+      read:   mode === 'kids' ? '📖 閱讀測驗 — Reading' : '📄 Reading Comprehension',
+      write:  mode === 'kids' ? '✏️ 寫作測驗 — Writing' : '✍️ Writing Tasks',
+    };
+    const sectionDesc = {
+      listen: mode === 'kids' ? '仔細聽，選出最正確的答案！' : 'Select the best answer based on what you hear.',
+      speak:  mode === 'kids' ? '大聲說！按錄音鍵開始說話' : 'Record your spoken response for each task.',
+      read:   mode === 'kids' ? '仔細讀短文，再選答案！' : 'Read carefully and demonstrate your comprehension.',
+      write:  mode === 'kids' ? '用英文寫出你的答案！' : 'Demonstrate your writing skills with detailed responses.',
+    };
+    html += `<div class="section-header"><h2>${sectionLabel[s.key]}</h2><p>${sectionDesc[s.key]}</p></div>`;
+    sqs.forEach(q => {
+      const gi = questions.indexOf(q);
+      html += renderQuestion(q, gi);
+    });
+  });
+
+  html += `<button class="submit-btn" onclick="submitTest()">${mode === 'kids' ? '🚀 完成測驗，傳送給老師！' : '📤 Submit Assessment'}</button>`;
+  area.innerHTML = html;
+  updateProgress();
+}
+
+function renderQuestion(q, i) {
+  const badgeClass = { listen:'badge-listen', speak:'badge-speak', read:'badge-read', write:'badge-write' }[q.section];
+  const badgeLabel = { listen:'Listening 聽力', speak:'Speaking 口說', read:'Reading 閱讀', write:'Writing 寫作' }[q.section];
+  const total = questions.filter(qq => qq.section === q.section).length;
+  const sIdx = questions.filter((qq, ii) => qq.section === q.section && ii <= i).length;
+
+  let inputHtml = '';
+  if (q.type === 'mc') {
+    inputHtml = `<div class="options-grid">${q.options.map((opt, oi) => `
+      <button class="option-btn" onclick="selectOption(${i}, ${oi}, this)">${opt}</button>
+    `).join('')}</div>`;
+  } else if (q.type === 'record') {
+    inputHtml = `<div class="record-area">
+      <button class="record-btn" id="rec-${i}" onclick="toggleRecord(${i})">🎤</button>
+      <div class="record-status" id="rec-status-${i}">${mode === 'kids' ? '按鈕開始錄音！' : 'Tap to record your response'}</div>
+      <div class="record-note">${mode === 'kids' ? '（測驗時老師會在旁邊聽喔！）' : '(Your response will be noted for the consultant\'s review)'}</div>
+      <textarea class="answer-textarea" id="ans-${i}" placeholder="${mode === 'kids' ? '你也可以把你說的寫在這裡...' : 'You may also type key points from your spoken response here...'}" oninput="updateAnswer(${i}, this.value)" style="margin-top:8px"></textarea>
+    </div>`;
+  } else {
+    inputHtml = `<textarea class="answer-textarea" id="ans-${i}" placeholder="${mode === 'kids' ? '在這裡用英文寫下你的答案...' : 'Write your response here...'}" oninput="updateAnswer(${i}, this.value)"></textarea>`;
+  }
+
+  return `<div class="question-card fade-in" id="qcard-${i}">
+    <div><span class="q-section-badge ${badgeClass}">${badgeLabel}</span></div>
+    <div class="q-number">Question ${sIdx} of ${total}</div>
+    <div class="q-text">${q.q.replace(/\n/g, '<br>')}</div>
+    ${q.hint ? `<div class="q-hint"><span>💡</span>${q.hint}</div>` : ''}
+    ${inputHtml}
+  </div>`;
+}
+
+function selectOption(qi, oi, btn) {
+  const card = document.getElementById('qcard-' + qi);
+  card.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  answers[qi] = btn.textContent;
+  updateProgress();
+}
+
+function updateAnswer(qi, val) {
+  answers[qi] = val;
+  updateProgress();
+}
+
+let recordTimers = {};
+function toggleRecord(qi) {
+  const btn = document.getElementById('rec-' + qi);
+  const status = document.getElementById('rec-status-' + qi);
+  if (!recording[qi]) {
+    recording[qi] = true;
+    btn.classList.add('recording');
+    btn.textContent = '⏹️';
+    let secs = 0;
+    recordTimers[qi] = setInterval(() => {
+      secs++;
+      status.textContent = mode === 'kids'
+        ? `🔴 錄音中... ${secs}秒`
+        : `🔴 Recording... ${secs}s`;
+    }, 1000);
+    answers[qi] = '[錄音回答]';
+    updateProgress();
+  } else {
+    recording[qi] = false;
+    btn.classList.remove('recording');
+    btn.textContent = '✅';
+    clearInterval(recordTimers[qi]);
+    const secs = parseInt(status.textContent.match(/(\d+)/)?.[1] || 0);
+    status.textContent = mode === 'kids'
+      ? `✅ 已錄音 ${secs} 秒！很棒！`
+      : `✅ Response recorded (${secs}s)`;
+    answers[qi] = `[Spoken response: ${secs}s]`;
+    updateProgress();
+  }
+}
+
+function submitTest() {
+  const name = document.getElementById('info-name')?.value.trim() || '';
+  const age  = document.getElementById('info-age')?.value.trim() || '';
+  const phone = document.getElementById('info-phone')?.value.trim() || '';
+  const extra = document.getElementById('info-parent')?.value.trim()
+             || document.getElementById('info-level')?.value.trim() || '';
+
+  const totalQ = questions.length;
+  const done = Object.keys(answers).filter(k => answers[k] && answers[k].length > 0).length;
+
+  if (done < Math.floor(totalQ * 0.5)) {
+    alert(mode === 'kids'
+      ? '⚠️ 請至少完成一半的題目再送出喔！加油！'
+      : '⚠️ Please complete at least 50% of the questions before submitting.');
+    return;
+  }
+
+  // Build LINE message
+  const typeLabel = mode === 'kids' ? '兒童美語' : '成人英語';
+  let msg = `📋 英語能力測驗結果\n`;
+  msg += `━━━━━━━━━━━━━━━\n`;
+  msg += `類別：${typeLabel}\n`;
+  msg += `姓名：${name || '未填寫'}\n`;
+  msg += `年齡：${age || '未填寫'}\n`;
+  msg += `電話：${phone || '未填寫'}\n`;
+  if (extra) msg += `${mode === 'kids' ? '家長' : '自評程度'}：${extra}\n`;
+  msg += `完成題數：${done}/${totalQ}\n`;
+  msg += `━━━━━━━━━━━━━━━\n\n`;
+
+  sections.forEach(s => {
+    const sqs = questions.filter(q => q.section === s.key);
+    const labels = {listen:'👂 聽力', speak:'🎙️ 口說', read:'📖 閱讀', write:'✏️ 寫作'};
+    msg += `${labels[s.key]}\n`;
+    sqs.forEach((q, li) => {
+      const gi = questions.indexOf(q);
+      const a = answers[gi] || '（未作答）';
+      msg += `Q${li+1}: ${a}\n`;
+    });
+    msg += `\n`;
+  });
+
+  const encoded = encodeURIComponent(msg);
+  const lineLink = `https://line.me/R/oaMessage/?${encoded}`;
+
+  // Show result page
+  document.getElementById('test-container').style.display = 'none';
+  const rp = document.getElementById('result-page');
+  rp.style.display = 'flex';
+
+  document.getElementById('line-link').href = LINE_URL;
+  document.getElementById('line-link').onclick = function() {
+    // Copy message to clipboard
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(msg).catch(() => {});
+    }
+  };
+
+  // Update result card style
+  const card = rp.querySelector('.result-card');
+  if (mode === 'adult') {
+    rp.style.background = 'var(--adult-bg)';
+  } else {
+    rp.style.background = 'var(--kids-bg)';
+  }
+}
+
+// Scroll to section on tab click (passive, no tab switching needed since all visible)
+document.addEventListener('click', function(e) {
+  const tab = e.target.closest('.section-tab');
+  if (tab) {
+    const key = tab.dataset.key;
+    const sqs = questions.filter(q => q.section === key);
+    if (sqs.length > 0) {
+      const gi = questions.indexOf(sqs[0]);
+      const card = document.getElementById('qcard-' + gi);
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+});
+</script>
+</body>
+</html>
